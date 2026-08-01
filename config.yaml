@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+redis:
+  address: "localhost:6379"
+
+routes:
+  - path: "/api/v1/users"
+    backend_url: "http://localhost:9001"
+    identity_source: "ip" 
+    rate_limit:
+      enabled: true
+      algorithm: "token_bucket"
+      capacity: 10
+      rate: 10
+      window_seconds: 1 
+
+  - path: "/api/v2/admin"
+    backend_url: "http://localhost:9002"
+    identity_source: "header"
+    identity_header: "X-API-Key" 
+    rate_limit:
+      enabled: true
+      algorithm: "sliding_window"
+      capacity: 5
+      window_seconds: 60

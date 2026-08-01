@@ -1,0 +1,108 @@
+# Distributed Rate Limiter & API Gateway Implementation Plan
+
+This plan breaks down the development of the stateless Go gateway service into independently testable phases. It is designed specifically as a strong portfolio piece for a final-year CS student—balancing rigorous distributed systems concepts (clustering, chaos testing, atomic Lua) with practical, achievable scope.
+
+## Phase 1: Core Gateway Infrastructure, Configuration & Security Hardening
+**Goal:** Set up the basic HTTP reverse proxy, route configuration parsing, and secure identity extraction (IP, Header, JWT).
+
+### Tasks
+- `config/config.go`: Parse YAML configuration for routes, backends, and rate limit rules.
+- `gateway/proxy.go`: Implement standard `httputil.ReverseProxy` to forward requests to backend services. Standard `net/http` 1.22+ routing will be used.
+- `gateway/identity.go`: Extract client identity (IP, API Key, JWT subject) based on route config.
+- **Security Hardening**: Add explicit validation for user-supplied identities (limit API keys to max length/valid charset) to prevent unbounded Redis memory growth from malicious keys.
+- `cmd/gateway/main.go`: Entry point to start the server.
+
+### Done When
+- You can start the server with a YAML config.
+- Identity extraction strictly rejects overly long or malformed client IDs.
+- You can `curl` the gateway and the request is successfully proxied to a dummy backend service.
+
+## Phase 2: Redis Foundation, AOF & Token Bucket Algorithm
+**Goal:** Establish the Redis connection and implement the first rate limiting algorithm (Token Bucket) with strict atomic Lua execution.
+
+### Tasks
+- `limiter/limiter.go`: Define a common `RateLimiter` interface.
+- `limiter/redis.go`: Initialize `go-redis/v9` client. (Using single node initially, updating to Cluster in Phase 7).
+- `limiter/lua/token_bucket.lua`: Lua script for atomic Token Bucket check-and-decrement.
+  - **Clock Skew Fix**: Use Redis's internal `TIME` command inside Lua as the single source of truth, rather than passing Go's local timestamp. This prevents drift across gateway nodes.
+  - **Script Execution**: Implement `EVALSHA` with an automatic fallback to `EVAL` upon encountering a `NOSCRIPT` error. This provides the performance of cached scripts while cleanly surviving replica promotions.
+- **Key Design Constraint**: All rate limit keys must use Redis hash tags (e.g., `{ratelimit:user123}:route`) to guarantee that any multi-key operations land on a single hash slot when we migrate to Cluster mode.
+- `limiter/token_bucket.go`: Go implementation wrapping the Lua script.
+- `limiter/token_bucket_test.go`: Unit and race tests using `miniredis`.
+
+### Done When
+- `go test -race` passes for the Token Bucket implementation.
+- Tests prove that concurrent requests do not cause double-counting or race conditions.
+
+## Phase 3: Sliding Window & Leaky Bucket Algorithms
+**Goal:** Implement the remaining rate limiting algorithms to fulfill the pluggable requirement.
+
+### Tasks
+- `limiter/lua/sliding_window.lua` & `limiter/sliding_window.go`: Implement approximate sliding window counter (to keep memory fixed).
+- `limiter/lua/leaky_bucket.lua` & `limiter/leaky_bucket.go`: Implement leaky bucket (smooth outflow).
+- Unit tests for both algorithms.
+
+### Done When
+- Both new algorithms pass isolated unit tests with `miniredis`.
+- Concurrency tests prove atomic correctness for both.
+
+## Phase 4: Gateway Integration & HTTP Responses
+**Goal:** Connect the rate limiting algorithms to the HTTP request lifecycle, including standardized HTTP response headers.
+
+### Tasks
+- `gateway/middleware.go`: HTTP middleware that intercepts requests, extracts identity, and calls the `RateLimiter`.
+- Add `X-RateLimit-Remaining`, `X-RateLimit-Reset` headers on success.
+- Return HTTP `429 Too Many Requests` with `Retry-After` header and JSON error body on block.
+
+### Done When
+- You can `curl` a configured rate-limited route and see `X-RateLimit-*` headers.
+- Exceeding the limit returns a proper 429 JSON response and blocks backend forwarding.
+
+## Phase 5: Resiliency (Manual, Per-Shard Circuit Breaking)
+**Goal:** Ensure the gateway does not hang or crash if a Redis node becomes unavailable, using a highly granular custom circuit breaker.
+
+### Tasks
+- `resiliency/breaker.go`: Implement a manual, custom state-machine circuit breaker from scratch (Closed -> Open -> Half-Open).
+- **Granularity Decision**: State must be keyed *per-shard/node connection*, not globally. If one Redis master fails, only the requests mapping to that specific shard should trip, while traffic to healthy shards continues normally.
+- Wrap all Redis calls in this breaker.
+- Implement `FailOpen` vs `FailClosed` policy in route/global config.
+
+### Done When
+- If a specific Redis instance is paused locally, requests tied to its keyspace apply the fallback policy instantly (no timeouts), while requests for other keyspaces process normally.
+- Circuit breaker safely transitions to Half-Open then Closed when the shard recovers.
+
+## Phase 6: Observability & Metrics Protection
+**Goal:** Instrument the gateway with RED metrics, secure the metrics endpoint, and prepare baseline numbers for latency budgeting.
+
+### Tasks
+- `metrics/prometheus.go`: Register Prometheus collectors.
+- Instrument middleware for HTTP latency (histograms) and status codes (counters).
+- Instrument Redis client for call latency and errors.
+- **Security Hardening**: Expose `/metrics` endpoint securely (either on a separate internal-only port or via Basic Auth) so raw operational data is not public.
+
+### Done When
+- Authorized `curl` to `/metrics` returns Prometheus-formatted data.
+- Unauthorized `curl` to `/metrics` is securely rejected.
+
+## Phase 7: Distributed Deployment, Redis Cluster & Chaos Testing
+**Goal:** Prove multi-node correctness, latency (50k RPS, <2ms p99), and resiliency under failure.
+
+### Tasks
+- Update `go-redis/v9` initialization to use a Cluster Client (`redis.NewClusterClient`).
+- **Integration Test**: Add one automated integration test using a real dockerized Redis Cluster (via Testcontainers or similar) to validate hash slot routing, as `miniredis` cannot catch cluster-specific bugs.
+- `docker-compose.yml`:
+  - 1 Nginx/HAProxy load balancer.
+  - 5 Gateway nodes.
+  - **3 Dummy echo backend replicas** (to prevent the backend from bottlenecking the load test).
+  - **Redis Cluster (3 masters + 3 replicas)** with data persistence enabled (`appendonly yes`). This 1:1 replica setup is strictly required for high availability and automatic failover.
+  - **Prometheus** configured to explicitly scrape all 5 gateway nodes so aggregated metrics are accurate.
+- `loadtest/k6-script.js`: k6 script to blast the load balancer.
+- **Documentation**: Finalize README.
+  - *Known Limitation*: Note that config hot-reloading currently requires a restart, marked as a future enhancement.
+
+### Done When (Validation Criteria)
+1. **Load Test**: k6 test pushes 50k RPS without backend saturation, proving precise limits across all nodes.
+2. **Shard Failure Chaos Test**: Kill one Redis master mid-load-test. Prove that the cluster automatically promotes the corresponding replica to master. Measure and document the failover gap (the brief window where that shard's keyspace triggers the circuit breaker), proving that the system self-heals and resumes normal rate limiting on that shard without manual intervention.
+3. **Partial Network Partition Test**: Run `docker network disconnect` on 2 of the 5 gateway nodes to sever their Redis connection. Prove these 2 independently apply fail-open/closed logic without crashing, while the other 3 maintain normal rate limiting.
+4. **Latency Budget Breakdown**: Document exactly where the 2ms latency goes (network hop, Lua execution time derived from `redis-cli --latency`, connection pool wait, proxy overhead).
+5. **Persistence Justification**: Explain in the README why AOF (`appendonly yes`) is strictly necessary (preventing rate limit state loss on restart which would cause a temporary bypass).
