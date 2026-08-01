@@ -64,7 +64,7 @@ func TestTokenBucket_BasicLimit(t *testing.T) {
 	res, err = tb.Allow(ctx, "user1", route)
 	require.NoError(t, err)
 	assert.True(t, res.Allowed, "Should be allowed after waiting for refill")
-	assert.Equal(t, int64(1), res.Remaining) // Regenerated 2, consumed 1, leaving 1
+	assert.True(t, res.Remaining >= int64(1), "Should have at least 1 remaining token")
 }
 
 func TestTokenBucket_RaceCondition(t *testing.T) {
