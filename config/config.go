@@ -48,5 +48,9 @@ func LoadConfig(path string) (*Config, error) {
 		return nil, fmt.Errorf("failed to parse config file: %w", err)
 	}
 
+	if envAddr := os.Getenv("REDIS_ADDR"); envAddr != "" {
+		cfg.Redis.Address = envAddr
+	}
+
 	return &cfg, nil
 }

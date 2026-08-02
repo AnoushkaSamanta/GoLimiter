@@ -6,18 +6,19 @@ redis:
 
 routes:
   - path: "/api/v1/users"
-    backend_url: "http://localhost:9001"
-    identity_source: "ip" 
+    backend_url: "http://dummy-backend:9001"
+    identity_source: "header"
+    identity_header: "X-API-Key"
     rate_limit:
       enabled: true
       algorithm: "token_bucket"
-      capacity: 10
-      rate: 10
+      capacity: 1
+      rate: 1
       window_seconds: 1 
       fail_open: true
 
   - path: "/api/v2/admin"
-    backend_url: "http://localhost:9002"
+    backend_url: "http://dummy-backend:9001"
     identity_source: "header"
     identity_header: "X-API-Key" 
     rate_limit:

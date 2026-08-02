@@ -13,12 +13,12 @@ import (
 var leakyBucketScript string
 
 type LeakyBucketLimiter struct {
-	client *redis.Client
+	client redis.UniversalClient
 	script *redis.Script
 }
 
 // NewLeakyBucketLimiter creates a new instance of the LeakyBucketLimiter.
-func NewLeakyBucketLimiter(client *redis.Client) *LeakyBucketLimiter {
+func NewLeakyBucketLimiter(client  redis.UniversalClient) *LeakyBucketLimiter {
 	return &LeakyBucketLimiter{
 		client: client,
 		script: redis.NewScript(leakyBucketScript),

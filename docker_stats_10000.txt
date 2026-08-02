@@ -1,0 +1,16 @@
+CONTAINER ID   NAME                           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+9e8c63a053c9   rate_limiter-gateway-1         91.21%    109.7MiB / 15.24GiB   0.70%     8.95MB / 13.9MB   0B / 0B           29
+86587fa4c052   rate_limiter-gateway-3         87.22%    113.1MiB / 15.24GiB   0.72%     9.11MB / 14.2MB   0B / 0B           27
+3839d5c28e3e   rate_limiter-gateway-4         91.96%    116.4MiB / 15.24GiB   0.75%     9.11MB / 14.2MB   0B / 0B           30
+169a9f683f45   rate_limiter-gateway-5         88.86%    110.8MiB / 15.24GiB   0.71%     9.01MB / 14MB     0B / 0B           28
+6ec86faaff79   rate_limiter-gateway-2         94.13%    122.9MiB / 15.24GiB   0.79%     9.05MB / 14MB     0B / 0B           29
+29e97f2f9ada   rate_limiter-redis-node-6-1    2.70%     16.37MiB / 15.24GiB   0.10%     95.2MB / 13.4MB   1.4MB / 82.6MB    7
+133d0ee2d1ce   rate_limiter-redis-node-2-1    40.07%    20.43MiB / 15.24GiB   0.13%     134MB / 148MB     1.41MB / 82.6MB   7
+77aaaad986f0   rate_limiter-redis-node-5-1    2.13%     15.72MiB / 15.24GiB   0.10%     93.1MB / 13.3MB   1.38MB / 80.3MB   7
+57d74ceae857   rate_limiter-redis-node-3-1    42.10%    23.36MiB / 15.24GiB   0.15%     134MB / 148MB     1.4MB / 82.5MB    7
+eb9eea57f36c   rate_limiter-redis-node-4-1    2.13%     14.52MiB / 15.24GiB   0.09%     95.4MB / 13.8MB   1.4MB / 82.6MB    7
+2eb13b5de1f5   rate_limiter-redis-node-1-1    38.03%    20.95MiB / 15.24GiB   0.13%     129MB / 142MB     1.39MB / 80.2MB   7
+eeb6754efeeb   rate_limiter-prometheus-1      0.45%     22.63MiB / 15.24GiB   0.14%     423kB / 81.1kB    918kB / 229kB     20
+3e1c715891fc   rate_limiter-dummy-backend-3   11.40%    24.8MiB / 15.24GiB    0.16%     149MB / 133MB     0B / 0B           33
+25e059db19f5   rate_limiter-dummy-backend-2   19.97%    20.37MiB / 15.24GiB   0.13%     152MB / 135MB     0B / 0B           31
+fe8afa3d2cd3   rate_limiter-dummy-backend-1   26.12%    22.49MiB / 15.24GiB   0.14%     150MB / 133MB     0B / 0B           29

@@ -13,12 +13,12 @@ import (
 var slidingWindowScript string
 
 type SlidingWindowLimiter struct {
-	client *redis.Client
+	client redis.UniversalClient
 	script *redis.Script
 }
 
 // NewSlidingWindowLimiter creates a new instance of the SlidingWindowLimiter.
-func NewSlidingWindowLimiter(client *redis.Client) *SlidingWindowLimiter {
+func NewSlidingWindowLimiter(client redis.UniversalClient) *SlidingWindowLimiter {
 	return &SlidingWindowLimiter{
 		client: client,
 		script: redis.NewScript(slidingWindowScript), // Pre-loads for EVALSHA

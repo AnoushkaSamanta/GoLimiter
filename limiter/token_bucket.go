@@ -13,12 +13,12 @@ import (
 var tokenBucketScript string
 
 type TokenBucketLimiter struct {
-	client *redis.Client
+	client redis.UniversalClient
 	script *redis.Script
 }
 
 // NewTokenBucketLimiter creates a new instance of the TokenBucketLimiter.
-func NewTokenBucketLimiter(client *redis.Client) *TokenBucketLimiter {
+func NewTokenBucketLimiter(client redis.UniversalClient) *TokenBucketLimiter {
 	script := redis.NewScript(tokenBucketScript)
 
 	return &TokenBucketLimiter{

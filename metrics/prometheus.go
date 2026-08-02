@@ -24,4 +24,16 @@ var (
 		Name: "gateway_rate_limit_blocked_total",
 		Help: "Total number of requests blocked by rate limiting.",
 	}, []string{"route", "algorithm"})
+
+	// RedisPoolActive tracks active connections to Redis.
+	RedisPoolActive = promauto.NewGauge(prometheus.GaugeOpts{
+		Name: "gateway_redis_pool_active_connections",
+		Help: "Number of active connections to the Redis cluster.",
+	})
+
+	// RedisPoolIdle tracks idle connections to Redis.
+	RedisPoolIdle = promauto.NewGauge(prometheus.GaugeOpts{
+		Name: "gateway_redis_pool_idle_connections",
+		Help: "Number of idle connections to the Redis cluster.",
+	})
 )

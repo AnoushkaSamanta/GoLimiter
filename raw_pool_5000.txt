@@ -1,0 +1,272 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/k6-script.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10000 max VUs, 1m30s max duration (incl. graceful stop):
+              * constant_load: 5000.00 iterations/s for 1m0s (maxVUs: 1000-10000, gracefulStop: 30s)
+
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33010->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33196->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33140->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33096->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33034->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33046->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": http: server closed idle connection"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33128->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33302->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33276->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33238->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33134->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33154->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": EOF"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33270->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33158->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33178->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33172->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33112->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33080->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33214->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33292->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33186->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33052->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33076->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33256->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33248->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33262->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33218->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33198->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33090->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33232->127.0.0.1:8080: read: connection reset by peer"
+time="2026-08-02T15:21:28+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/v1/users\": read tcp 127.0.0.1:33002->127.0.0.1:8080: read: connection reset by peer"
+
+running (0m00.6s), 00871/01002 VUs, 1486 complete and 0 interrupted iterations
+constant_load   [   1% ] 00871/01002 VUs  0m00.6s/1m0s  5000.00 iters/s
+
+running (0m01.7s), 00403/01003 VUs, 7186 complete and 0 interrupted iterations
+constant_load   [   3% ] 00403/01003 VUs  0m01.7s/1m0s  5000.00 iters/s
+
+running (0m02.7s), 00214/01003 VUs, 11958 complete and 0 interrupted iterations
+constant_load   [   4% ] 00214/01003 VUs  0m02.7s/1m0s  5000.00 iters/s
+
+running (0m03.6s), 00151/01003 VUs, 17305 complete and 0 interrupted iterations
+constant_load   [   6% ] 00151/01003 VUs  0m03.6s/1m0s  5000.00 iters/s
+
+running (0m04.6s), 00127/01003 VUs, 22281 complete and 0 interrupted iterations
+constant_load   [   8% ] 00126/01003 VUs  0m04.6s/1m0s  5000.00 iters/s
+
+running (0m05.6s), 00286/01003 VUs, 27169 complete and 0 interrupted iterations
+constant_load   [   9% ] 00286/01003 VUs  0m05.6s/1m0s  5000.00 iters/s
+
+running (0m06.6s), 00152/01003 VUs, 32315 complete and 0 interrupted iterations
+constant_load   [  11% ] 00158/01003 VUs  0m06.6s/1m0s  5000.00 iters/s
+
+running (0m07.6s), 00161/01003 VUs, 37313 complete and 0 interrupted iterations
+constant_load   [  13% ] 00161/01003 VUs  0m07.6s/1m0s  5000.00 iters/s
+
+running (0m08.6s), 00138/01003 VUs, 42319 complete and 0 interrupted iterations
+constant_load   [  14% ] 00138/01003 VUs  0m08.6s/1m0s  5000.00 iters/s
+
+running (0m09.7s), 00167/01003 VUs, 47328 complete and 0 interrupted iterations
+constant_load   [  16% ] 00167/01003 VUs  0m09.6s/1m0s  5000.00 iters/s
+
+running (0m10.6s), 00224/01003 VUs, 52227 complete and 0 interrupted iterations
+constant_load   [  18% ] 00224/01003 VUs  0m10.6s/1m0s  5000.00 iters/s
+
+running (0m11.6s), 00158/01003 VUs, 57298 complete and 0 interrupted iterations
+constant_load   [  19% ] 00158/01003 VUs  0m11.6s/1m0s  5000.00 iters/s
+
+running (0m12.6s), 00186/01003 VUs, 62264 complete and 0 interrupted iterations
+constant_load   [  21% ] 00186/01003 VUs  0m12.6s/1m0s  5000.00 iters/s
+
+running (0m13.6s), 00056/01003 VUs, 67246 complete and 0 interrupted iterations
+constant_load   [  23% ] 00056/01003 VUs  0m13.6s/1m0s  5000.00 iters/s
+
+running (0m14.6s), 00162/01003 VUs, 72295 complete and 0 interrupted iterations
+constant_load   [  24% ] 00162/01003 VUs  0m14.6s/1m0s  5000.00 iters/s
+
+running (0m15.6s), 00146/01003 VUs, 77313 complete and 0 interrupted iterations
+constant_load   [  26% ] 00145/01003 VUs  0m15.6s/1m0s  5000.00 iters/s
+
+running (0m16.6s), 00132/01003 VUs, 82343 complete and 0 interrupted iterations
+constant_load   [  28% ] 00132/01003 VUs  0m16.6s/1m0s  5000.00 iters/s
+
+running (0m17.6s), 00144/01003 VUs, 87313 complete and 0 interrupted iterations
+constant_load   [  29% ] 00144/01003 VUs  0m17.6s/1m0s  5000.00 iters/s
+
+running (0m18.7s), 00345/01003 VUs, 92101 complete and 0 interrupted iterations
+constant_load   [  31% ] 00345/01003 VUs  0m18.7s/1m0s  5000.00 iters/s
+
+running (0m19.6s), 00158/01003 VUs, 97302 complete and 0 interrupted iterations
+constant_load   [  33% ] 00158/01003 VUs  0m19.6s/1m0s  5000.00 iters/s
+
+running (0m20.6s), 00186/01003 VUs, 102244 complete and 0 interrupted iterations
+constant_load   [  34% ] 00186/01003 VUs  0m20.6s/1m0s  5000.00 iters/s
+
+running (0m21.6s), 00130/01003 VUs, 107327 complete and 0 interrupted iterations
+constant_load   [  36% ] 00130/01003 VUs  0m21.6s/1m0s  5000.00 iters/s
+
+running (0m22.6s), 00108/01003 VUs, 112345 complete and 0 interrupted iterations
+constant_load   [  38% ] 00108/01003 VUs  0m22.6s/1m0s  5000.00 iters/s
+
+running (0m23.6s), 00114/01003 VUs, 117351 complete and 0 interrupted iterations
+constant_load   [  39% ] 00113/01003 VUs  0m23.6s/1m0s  5000.00 iters/s
+
+running (0m24.6s), 00146/01003 VUs, 122307 complete and 0 interrupted iterations
+constant_load   [  41% ] 00146/01003 VUs  0m24.6s/1m0s  5000.00 iters/s
+
+running (0m25.6s), 00083/01003 VUs, 127342 complete and 0 interrupted iterations
+constant_load   [  43% ] 00082/01003 VUs  0m25.6s/1m0s  5000.00 iters/s
+
+running (0m26.6s), 00205/01003 VUs, 131972 complete and 0 interrupted iterations
+constant_load   [  44% ] 00205/01003 VUs  0m26.6s/1m0s  5000.00 iters/s
+
+running (0m27.6s), 00324/01003 VUs, 137133 complete and 0 interrupted iterations
+constant_load   [  46% ] 00324/01003 VUs  0m27.6s/1m0s  5000.00 iters/s
+
+running (0m28.6s), 00144/01003 VUs, 142315 complete and 0 interrupted iterations
+constant_load   [  48% ] 00144/01003 VUs  0m28.6s/1m0s  5000.00 iters/s
+
+running (0m29.6s), 00181/01003 VUs, 147274 complete and 0 interrupted iterations
+constant_load   [  49% ] 00181/01003 VUs  0m29.6s/1m0s  5000.00 iters/s
+
+running (0m30.6s), 00130/01003 VUs, 152310 complete and 0 interrupted iterations
+constant_load   [  51% ] 00130/01003 VUs  0m30.6s/1m0s  5000.00 iters/s
+
+running (0m31.6s), 00291/01003 VUs, 157136 complete and 0 interrupted iterations
+constant_load   [  53% ] 00291/01003 VUs  0m31.6s/1m0s  5000.00 iters/s
+
+running (0m32.6s), 00163/01003 VUs, 162296 complete and 0 interrupted iterations
+constant_load   [  54% ] 00163/01003 VUs  0m32.6s/1m0s  5000.00 iters/s
+
+running (0m33.6s), 00143/01003 VUs, 167000 complete and 0 interrupted iterations
+constant_load   [  56% ] 00143/01003 VUs  0m33.6s/1m0s  5000.00 iters/s
+
+running (0m34.6s), 00154/01003 VUs, 172300 complete and 0 interrupted iterations
+constant_load   [  58% ] 00154/01003 VUs  0m34.6s/1m0s  5000.00 iters/s
+
+running (0m35.6s), 00174/01003 VUs, 177284 complete and 0 interrupted iterations
+constant_load   [  59% ] 00174/01003 VUs  0m35.6s/1m0s  5000.00 iters/s
+
+running (0m36.6s), 00156/01003 VUs, 182299 complete and 0 interrupted iterations
+constant_load   [  61% ] 00156/01003 VUs  0m36.6s/1m0s  5000.00 iters/s
+
+running (0m37.6s), 00147/01003 VUs, 187314 complete and 0 interrupted iterations
+constant_load   [  63% ] 00147/01003 VUs  0m37.6s/1m0s  5000.00 iters/s
+
+running (0m38.6s), 00119/01003 VUs, 192130 complete and 0 interrupted iterations
+constant_load   [  64% ] 00119/01003 VUs  0m38.6s/1m0s  5000.00 iters/s
+
+running (0m39.6s), 00134/01003 VUs, 197319 complete and 0 interrupted iterations
+constant_load   [  66% ] 00134/01003 VUs  0m39.6s/1m0s  5000.00 iters/s
+
+running (0m40.6s), 00154/01003 VUs, 202300 complete and 0 interrupted iterations
+constant_load   [  68% ] 00154/01003 VUs  0m40.6s/1m0s  5000.00 iters/s
+
+running (0m41.6s), 00160/01003 VUs, 207298 complete and 0 interrupted iterations
+constant_load   [  69% ] 00160/01003 VUs  0m41.6s/1m0s  5000.00 iters/s
+
+running (0m42.6s), 00162/01003 VUs, 212276 complete and 0 interrupted iterations
+constant_load   [  71% ] 00162/01003 VUs  0m42.6s/1m0s  5000.00 iters/s
+
+running (0m43.6s), 00445/01003 VUs, 217010 complete and 0 interrupted iterations
+constant_load   [  73% ] 00445/01003 VUs  0m43.6s/1m0s  5000.00 iters/s
+
+running (0m44.6s), 00213/01003 VUs, 222269 complete and 0 interrupted iterations
+constant_load   [  74% ] 00213/01003 VUs  0m44.6s/1m0s  5000.00 iters/s
+
+running (0m45.6s), 00143/01003 VUs, 227305 complete and 0 interrupted iterations
+constant_load   [  76% ] 00143/01003 VUs  0m45.6s/1m0s  5000.00 iters/s
+
+running (0m46.6s), 00174/01003 VUs, 232311 complete and 0 interrupted iterations
+constant_load   [  78% ] 00173/01003 VUs  0m46.6s/1m0s  5000.00 iters/s
+
+running (0m47.6s), 00131/01003 VUs, 237325 complete and 0 interrupted iterations
+constant_load   [  79% ] 00131/01003 VUs  0m47.6s/1m0s  5000.00 iters/s
+
+running (0m48.6s), 00166/01003 VUs, 242293 complete and 0 interrupted iterations
+constant_load   [  81% ] 00166/01003 VUs  0m48.6s/1m0s  5000.00 iters/s
+
+running (0m49.6s), 00108/01003 VUs, 247350 complete and 0 interrupted iterations
+constant_load   [  83% ] 00108/01003 VUs  0m49.6s/1m0s  5000.00 iters/s
+
+running (0m50.6s), 00130/01003 VUs, 252325 complete and 0 interrupted iterations
+constant_load   [  84% ] 00129/01003 VUs  0m50.6s/1m0s  5000.00 iters/s
+
+running (0m51.6s), 00243/01003 VUs, 257207 complete and 0 interrupted iterations
+constant_load   [  86% ] 00243/01003 VUs  0m51.6s/1m0s  5000.00 iters/s
+
+running (0m52.6s), 00250/01003 VUs, 262208 complete and 0 interrupted iterations
+constant_load   [  88% ] 00250/01003 VUs  0m52.6s/1m0s  5000.00 iters/s
+
+running (0m53.6s), 00109/01003 VUs, 267308 complete and 0 interrupted iterations
+constant_load   [  89% ] 00109/01003 VUs  0m53.6s/1m0s  5000.00 iters/s
+
+running (0m54.6s), 00145/01003 VUs, 272308 complete and 0 interrupted iterations
+constant_load   [  91% ] 00145/01003 VUs  0m54.6s/1m0s  5000.00 iters/s
+
+running (0m55.6s), 00242/01003 VUs, 277209 complete and 0 interrupted iterations
+constant_load   [  93% ] 00242/01003 VUs  0m55.6s/1m0s  5000.00 iters/s
+
+running (0m56.6s), 00221/01003 VUs, 282230 complete and 0 interrupted iterations
+constant_load   [  94% ] 00221/01003 VUs  0m56.6s/1m0s  5000.00 iters/s
+
+running (0m57.6s), 00171/01003 VUs, 287287 complete and 0 interrupted iterations
+constant_load   [  96% ] 00171/01003 VUs  0m57.6s/1m0s  5000.00 iters/s
+
+running (0m58.6s), 00161/01003 VUs, 292307 complete and 0 interrupted iterations
+constant_load   [  98% ] 00161/01003 VUs  0m58.6s/1m0s  5000.00 iters/s
+
+running (0m59.6s), 00184/01003 VUs, 297274 complete and 0 interrupted iterations
+constant_load   [  99% ] 00183/01003 VUs  0m59.6s/1m0s  5000.00 iters/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 299259 4987.201461/s
+    checks_succeeded...: 99.98% 299219 out of 299259
+    checks_failed......: 0.01%  40 out of 299259
+
+    ✗ is status 200 or 429
+      ↳  99% — ✓ 299219 / ✗ 40
+
+    CUSTOM
+    latency_200....................: avg=32.881612 min=1.652295 med=22.899108 p(90)=63.530163 p(95)=95.968    p(99)=194.645758 max=466.34447 
+    latency_429....................: avg=5.158624  min=0.440364 med=1.255403  p(90)=10.841155 p(95)=21.884953 p(99)=71.345212  max=452.380949
+
+    HTTP
+    http_req_duration..............: avg=10.82ms   min=0s       med=1.46ms    p(90)=30.08ms   p(95)=46.46ms   p(99)=122.12ms   max=466.34ms  
+      { expected_response:true }...: avg=32.88ms   min=1.65ms   med=22.89ms   p(90)=63.53ms   p(95)=95.96ms   p(99)=194.64ms   max=466.34ms  
+    http_req_failed................: 79.57% 238133 out of 299259
+    http_reqs......................: 299259 4987.201461/s
+
+    EXECUTION
+    dropped_iterations.............: 742    12.365555/s
+    iteration_duration.............: avg=11.85ms   min=601.71µs med=1.75ms    p(90)=31.43ms   p(95)=48.64ms   p(99)=139.16ms   max=649.95ms  
+    iterations.....................: 299259 4987.201461/s
+    vus............................: 192    min=54               max=835 
+    vus_max........................: 1003   min=1001             max=1003
+
+    NETWORK
+    data_received..................: 77 MB  1.3 MB/s
+    data_sent......................: 31 MB  513 kB/s
+
+
+
+
+running (1m00.0s), 00000/01003 VUs, 299259 complete and 0 interrupted iterations
+constant_load ✓ [ 100% ] 00000/01003 VUs  1m0s  5000.00 iters/s
