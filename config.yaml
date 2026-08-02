@@ -2,7 +2,7 @@ server:
   port: 8080
 
 redis:
-  address: "localhost:6379"
+  address: "localhost:6380"
 
 routes:
   - path: "/api/v1/users"
@@ -14,6 +14,7 @@ routes:
       capacity: 10
       rate: 10
       window_seconds: 1 
+      fail_open: true
 
   - path: "/api/v2/admin"
     backend_url: "http://localhost:9002"
@@ -24,3 +25,4 @@ routes:
       algorithm: "sliding_window"
       capacity: 5
       window_seconds: 60
+      fail_open: false

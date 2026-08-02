@@ -34,6 +34,7 @@ type RateLimitConfig struct {
 	Capacity      int64  `yaml:"capacity"`
 	Rate          float64 `yaml:"rate"`
 	WindowSeconds int64  `yaml:"window_seconds"`
+	FailOpen      bool    `yaml:"fail_open"`
 }
 
 func LoadConfig(path string) (*Config, error) {
