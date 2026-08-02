@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-
 	"github.com/AnoushkaSamanta/distributed-rate-limiter/config"
 	"github.com/AnoushkaSamanta/distributed-rate-limiter/gateway"
+	"github.com/AnoushkaSamanta/distributed-rate-limiter/limiter"
 )
 
 func main() {
@@ -16,10 +16,17 @@ func main() {
 		log.Fatalf("Failed to load config: %v", err)
 	}
 
-	// 2. Initialize the standard library HTTP router
+	// 2. Initialize Redis Client
+	redisClient, err := limiter.NewRedisClient(cfg.Redis)
+	if err != nil {
+		log.Fatalf("Failed to initialize Redis: %v", err)
+	}
+	defer redisClient.Close()
+
+	// 3. Initialize the standard library HTTP router
 	mux := http.NewServeMux()
 
-	// 3. Setup routes dynamically from the YAML file
+	// 4. Setup routes dynamically from the YAML file
 	for _, route := range cfg.Routes {
 		// Create the reverse proxy for this specific backend
 		proxy, err := gateway.NewReverseProxy(route.BackendURL)
@@ -27,15 +34,30 @@ func main() {
 			log.Fatalf("Failed to create proxy for route %s: %v", route.Path, err)
 		}
 
-		// WRAP the proxy in security middleware
-		handler := gateway.RateLimitMiddleware(proxy, route)
+		// Select the correct rate limiter algorithm
+		var rl limiter.RateLimiter
+		if route.RateLimit.Enabled {
+			switch route.RateLimit.Algorithm {
+			case "token_bucket":
+				rl = limiter.NewTokenBucketLimiter(redisClient)
+			case "sliding_window":
+				rl = limiter.NewSlidingWindowLimiter(redisClient)
+			case "leaky_bucket":
+				rl = limiter.NewLeakyBucketLimiter(redisClient)
+			default:
+				log.Fatalf("Unsupported rate limit algorithm '%s' for route %s", route.RateLimit.Algorithm, route.Path)
+			}
+		}
+
+		// WRAP the proxy in security and rate limiting middleware
+		handler := gateway.RateLimitMiddleware(rl, proxy, route)
 
 		mux.Handle(route.Path, handler)
 		
-		log.Printf("Mapped route %s -> %s (Identity: %s)", route.Path, route.BackendURL, route.IdentitySource)
+		log.Printf("Mapped route %s -> %s (Identity: %s, Limiter: %s)", route.Path, route.BackendURL, route.IdentitySource, route.RateLimit.Algorithm)
 	}
 
-	// 4. Start the server
+	// 5. Start the server
 	addr := fmt.Sprintf(":%d", cfg.Server.Port)
 	log.Printf("Starting API Gateway on %s", addr)
 	
