@@ -8,6 +8,7 @@ import (
 	"github.com/AnoushkaSamanta/distributed-rate-limiter/gateway"
 	"github.com/AnoushkaSamanta/distributed-rate-limiter/limiter"
 	"github.com/AnoushkaSamanta/distributed-rate-limiter/resiliency"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func main() {
@@ -28,6 +29,7 @@ func main() {
 
 	// 3. Initialize the standard library HTTP router
 	mux := http.NewServeMux()
+	mux.Handle("/metrics", basicAuthMiddleware(promhttp.Handler(), "admin", "secret123"))
 
 	// 4. Setup routes dynamically from the YAML file
 	for _, route := range cfg.Routes {
@@ -68,4 +70,15 @@ func main() {
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
 	}
+}
+func basicAuthMiddleware(next http.Handler, expectedUser, expectedPass string) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		user, pass, ok := r.BasicAuth()
+		if !ok || user != expectedUser || pass != expectedPass {
+			w.Header().Set("WWW-Authenticate", `Basic realm="Restricted"`)
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
