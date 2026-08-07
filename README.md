@@ -28,45 +28,48 @@
 
 The system is designed for high availability and zero single points of failure. The Gateway tier is stateless, horizontally scalable, and offloads state management entirely to a sharded Redis cluster.
 
-```mermaid
-graph TD
-    Client[Client Requests] --> DockerNetwork[Docker Load Balancer]
-    DockerNetwork --> GW1[API Gateway Node 1]
-    DockerNetwork --> GW2[API Gateway Node 2]
-    DockerNetwork --> GW3[API Gateway Node 5...]
-    
-    subgraph Gateway Tier [Stateless API Gateway Replicas]
-        GW1 --> Router1[HTTP Router]
-        Router1 --> Limiter1[Rate Limiter Middleware]
-        Limiter1 --> CB1[Circuit Breaker]
-        
-        GW2 --> Router2[HTTP Router]
-        Router2 --> Limiter2[Rate Limiter Middleware]
-        Limiter2 --> CB2[Circuit Breaker]
-    end
-
-    subgraph Redis Tier [6-Node Redis Cluster]
-        CB1 --> Lua1{Lua Script Executor}
-        CB2 --> Lua2{Lua Script Executor}
-        
-        Lua1 --> RedisM1[(Redis Master 1)]
-        Lua1 --> RedisM2[(Redis Master 2)]
-        Lua2 --> RedisM1
-        Lua2 --> RedisM3[(Redis Master 3)]
-        
-        RedisM1 -. async rep .-> RedisS1[(Redis Slave 1)]
-        RedisM2 -. async rep .-> RedisS2[(Redis Slave 2)]
-        RedisM3 -. async rep .-> RedisS3[(Redis Slave 3)]
-    end
-
-    Limiter1 -- Allowed 200 OK --> Proxy1[Reverse Proxy]
-    Limiter2 -- Allowed 200 OK --> Proxy2[Reverse Proxy]
-    
-    Limiter1 -- Rejected --> 429[429 Too Many Requests]
-    
-    Proxy1 --> Backend1[Dummy Backend 1]
-    Proxy2 --> Backend2[Dummy Backend 2]
-    Proxy1 --> Backend3[Dummy Backend 3...]
+```text
+                               +-------------------------+
+                               |     Client Requests     |
+                               +------------+------------+
+                                            |
+                                            v
+                             +-----------------------------+
+                             |    Docker Load Balancer     |
+                             +----+-------------------+----+
+                                  |                   |
+               +------------------+                   +------------------+
+               |                                                         |
+               v                                                         v
+ +-----------------------------+                           +-----------------------------+
+ |     API Gateway Node 1      |                           |    API Gateway Node 2..5    |
+ |-----------------------------|                           |-----------------------------|
+ | 1. HTTP Router              |                           | 1. HTTP Router              |
+ | 2. Rate Limiter Middleware  |                           | 2. Rate Limiter Middleware  |
+ | 3. Circuit Breaker          |                           | 3. Circuit Breaker          |
+ +-------------+---------------+                           +-------------+---------------+
+               |                                                         |
+               +---------------------------+-----------------------------+
+                                           |
+                                [ Check Limit (Atomic Lua) ]
+                                           |
+                                           v
+                             +-----------------------------+
+                             |   6-Node Redis Cluster      |
+                             |-----------------------------|
+                             |  [M1]   [M2]   [M3]         |
+                             |   |      |      |           |
+                             |  [S1]   [S2]   [S3]         |
+                             +-------------+---------------+
+                                           |
+                    +----------------------+----------------------+
+                    |                                             |
+           [ If Allowed (200 OK) ]                       [ If Rejected (429) ]
+                    |                                             |
+                    v                                             v
+ +-----------------------------------+             +-----------------------------+
+ | Reverse Proxy -> Dummy Backend(s) |             | Immediate 429 Too Many Req  |
+ +-----------------------------------+             +-----------------------------+
 ```
 
 ---
